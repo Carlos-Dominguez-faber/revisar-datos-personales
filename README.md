@@ -267,6 +267,7 @@ Viven en [`references/plantillas/`](references/plantillas/) y se usan sin la ski
 | [Registro de tratamiento](references/plantillas/registro-tratamiento.md) | Qué datos tratas, para qué y quién más los ve | Una vez, y se actualiza al agregar campos |
 | [Runbook de brecha](references/plantillas/runbook-brecha.md) | Qué hacer las primeras horas | **Antes** de necesitarlo |
 | [Evaluación de proveedores](references/plantillas/evaluacion-proveedores.md) | Las cuatro preguntas que hay que leer en su política | Antes de mandarle el primer dato |
+| [Equivalencias para México](references/equivalencias-mexico.md) | Marco aplicable a particulares, sector público y reguladores mexicanos | Antes de adaptar la auditoría a México |
 
 > [!WARNING]
 > El día que te pasa, nadie está en condiciones de improvisar un procedimiento.
