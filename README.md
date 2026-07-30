@@ -183,8 +183,8 @@ npm run forense 18.402.551-K
 ```
 
 ```
-  ENCONTRADO  Tabla clientes        art. 8 · derecho de supresión
-  ENCONTRADO  Tabla auditoria       art. 8 · derecho de supresión
+  ENCONTRADO  Tabla clientes        art. 7 · derecho de supresión
+  ENCONTRADO  Tabla auditoria       art. 7 · derecho de supresión
   ENCONTRADO  Tabla citas           art. 16 · datos sensibles
   ENCONTRADO  Tabla scoring         art. 8 bis · decisiones automatizadas
   ENCONTRADO  Cola de webhooks      art. 15 bis · encargados
@@ -212,7 +212,7 @@ te importa.
 | 2 | Minimización | Pides campos que nadie lee nunca | 3 c) · 14 quáter |
 | 3 | Consentimiento con evidencia | Es un booleano sin fecha ni versión del texto | 12 · 14 ter k) |
 | 4 | Los seis derechos | La única vía es "escríbenos a contacto@" | 5 a 9 |
-| 5 | Borrado que borra | El dato sobrevive en logs, auditoría, backups o el CRM | 8 |
+| 5 | Borrado que borra | El dato sobrevive en logs, auditoría, backups o el CRM | 7 |
 | 6 | Reloj de solicitudes | No hay registro con fecha ni acuse de recibo | 11 |
 | 7 | Política pública | Es una plantilla que describe un sistema que no existe | 14 ter |
 | 8 | Inventario de terceros | No sabes qué le mandas a cada proveedor | 15 bis |
