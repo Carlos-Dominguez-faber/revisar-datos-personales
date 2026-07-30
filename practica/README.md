@@ -104,8 +104,8 @@ cuando le pides a un agente "agrega un botón para eliminar la cuenta".
 |---|---|---|---|
 | 1 | `db.js` · tabla `clientes` | Diecinueve campos para agendar un corte | 3 c) y 14 quáter |
 | 2 | `db.js` · `acepto_todo` | Un booleano para todas las finalidades, sin fecha ni versión | 12 y 14 ter k) |
-| 3 | `app.js` · `eliminarCuenta` | El borrado es un `UPDATE` de una bandera | 8 y 11 |
-| 4 | `db.js` · tabla `auditoria` | Copia íntegra en JSON que sobrevive al borrado | 8 |
+| 3 | `app.js` · `eliminarCuenta` | El borrado es un `UPDATE` de una bandera | 7 y 11 |
+| 4 | `db.js` · tabla `auditoria` | Copia íntegra en JSON que sobrevive al borrado | 7 |
 | 5 | `db.js` · `citas.notas` | Datos de salud en texto libre | 2 y 16 |
 | 6 | `db.js` · tabla `scoring` | Decisión automatizada sin factores ni revisión humana | 8 bis |
 | 7 | `db.js` · tabla `webhooks` | Payload completo enviado a un tercero | 15 bis |

@@ -36,7 +36,7 @@ const clientes = db.prepare('SELECT * FROM clientes').all().filter(filaCoincide)
 const borrados = clientes.filter((c) => !c.activo);
 revisar(
   'Tabla clientes',
-  'art. 8 · derecho de supresion',
+  'art. 7 · derecho de supresion',
   borrados.length
     ? 'La cuenta figura como eliminada, pero la fila sigue completa en la base'
     : 'Registro activo',
@@ -48,7 +48,7 @@ revisar(
 const auditoria = db.prepare('SELECT * FROM auditoria').all().filter((r) => contiene(r.registro_json));
 revisar(
   'Tabla auditoria',
-  'art. 8 · derecho de supresion',
+  'art. 7 · derecho de supresion',
   'Guarda una copia integra del registro en JSON, incluida despues del borrado',
   auditoria.length > 0,
   auditoria[0] && `${auditoria.length} evento(s) · ${auditoria[0].registro_json.slice(0, 90)}...`,

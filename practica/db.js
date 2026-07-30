@@ -49,7 +49,7 @@ db.exec(`
     -- sin version del texto aceptado y sin forma de retirarlo.
     acepto_todo               INTEGER DEFAULT 1,
 
-    -- [SEMBRADO 3] Supresion (art. 8 y art. 11).
+    -- [SEMBRADO 3] Supresion (art. 7 y art. 11).
     -- El boton de eliminar cuenta solo mueve esta bandera a 0.
     activo                    INTEGER DEFAULT 1,
     creado_en                 TEXT DEFAULT CURRENT_TIMESTAMP

@@ -107,7 +107,7 @@ y conserva solo lo que la obligación exige.
 **El arreglo:** un mapa de borrado documentado — todos los destinos del dato y
 qué pasa con cada uno.
 
-> Art. 8 supresión · art. 3 c) proporcionalidad.
+> Art. 7 supresión · art. 3 c) proporcionalidad.
 
 ---
 

@@ -16,9 +16,11 @@
 
 ---
 
-El **1 de diciembre de 2026** entra en vigencia la Ley 21.719 de Chile. Y te aplica
-aunque no vivas allá: basta con que ofrezcas un servicio a personas que están en
-Chile — aunque sea gratis — o que monitorees su comportamiento.
+La skill permite elegir el marco de **Chile** o **México** antes de empezar. Para
+Chile usa la Ley 19.628 modificada por la Ley 21.719, vigente desde el **1 de
+diciembre de 2026**. Para México distingue a los **particulares** (LFPDPPP) de
+los **sujetos obligados** del sector público (LGPDPPSO). Ambos caminos conviven:
+una auditoría mexicana no sustituye la chilena.
 
 Si le preguntas a tu agente *"¿mi app cumple con la ley de protección de datos?"*,
 te va a decir que sí. Es una pregunta de sí o no, y los modelos son complacientes.
@@ -137,11 +139,12 @@ Reinicia Claude Code y la skill queda disponible.
 Abre Claude Code en la carpeta que quieres auditar y pide:
 
 ```
-Revisa este proyecto con la skill de datos personales
+Revisa este proyecto con la skill de datos personales para México — particulares
 ```
 
 También responde a *auditar privacidad*, *revisar cumplimiento*, *21.719*,
-*minimización de datos* o *derecho de supresión*.
+*LFPDPPP*, *ARCO*, *minimización de datos* o *derecho de supresión*. Si no se
+indica el país, la skill pide definirlo antes de asignar artículos o plazos.
 
 ### Paso 3 · Leer el reporte
 
@@ -183,8 +186,8 @@ npm run forense 18.402.551-K
 ```
 
 ```
-  ENCONTRADO  Tabla clientes        art. 8 · derecho de supresión
-  ENCONTRADO  Tabla auditoria       art. 8 · derecho de supresión
+  ENCONTRADO  Tabla clientes        art. 7 · derecho de supresión
+  ENCONTRADO  Tabla auditoria       art. 7 · derecho de supresión
   ENCONTRADO  Tabla citas           art. 16 · datos sensibles
   ENCONTRADO  Tabla scoring         art. 8 bis · decisiones automatizadas
   ENCONTRADO  Cola de webhooks      art. 15 bis · encargados
@@ -212,7 +215,7 @@ te importa.
 | 2 | Minimización | Pides campos que nadie lee nunca | 3 c) · 14 quáter |
 | 3 | Consentimiento con evidencia | Es un booleano sin fecha ni versión del texto | 12 · 14 ter k) |
 | 4 | Los seis derechos | La única vía es "escríbenos a contacto@" | 5 a 9 |
-| 5 | Borrado que borra | El dato sobrevive en logs, auditoría, backups o el CRM | 8 |
+| 5 | Borrado que borra | El dato sobrevive en logs, auditoría, backups o el CRM | 7 |
 | 6 | Reloj de solicitudes | No hay registro con fecha ni acuse de recibo | 11 |
 | 7 | Política pública | Es una plantilla que describe un sistema que no existe | 14 ter |
 | 8 | Inventario de terceros | No sabes qué le mandas a cada proveedor | 15 bis |
@@ -253,20 +256,29 @@ se siguen cumpliendo con el tiempo.
 
 </details>
 
-→ Los diez, con qué buscar y qué delata cada problema, en
-[`references/checklist-21719.md`](references/checklist-21719.md)
+→ Elige la ruta de auditoría antes de revisar:
+
+| Jurisdicción | Checklist | Uso |
+|---|---|---|
+| Chile | [`references/checklist-21719.md`](references/checklist-21719.md) | Ley 19.628 en el texto de la Ley 21.719. |
+| México — particulares o sector público | [`references/checklist-mexico.md`](references/checklist-mexico.md) | LFPDPPP o LGPDPPSO, según el responsable. |
+
+El mapa comparativo de autoridades y artículos está en
+[`references/equivalencias-mexico.md`](references/equivalencias-mexico.md).
 
 ---
 
-## 📄 Tres plantillas para llenar
+## 📄 Recursos para la auditoría
 
-Viven en [`references/plantillas/`](references/plantillas/) y se usan sin la skill.
+Las plantillas viven en [`references/plantillas/`](references/plantillas/) y se
+usan sin la skill; los demás recursos indican qué ruta y marco revisar.
 
 | Plantilla | Para qué | Cuándo |
 |---|---|---|
 | [Registro de tratamiento](references/plantillas/registro-tratamiento.md) | Qué datos tratas, para qué y quién más los ve | Una vez, y se actualiza al agregar campos |
 | [Runbook de brecha](references/plantillas/runbook-brecha.md) | Qué hacer las primeras horas | **Antes** de necesitarlo |
 | [Evaluación de proveedores](references/plantillas/evaluacion-proveedores.md) | Las cuatro preguntas que hay que leer en su política | Antes de mandarle el primer dato |
+| [Equivalencias para México](references/equivalencias-mexico.md) | Marco aplicable a particulares, sector público y reguladores mexicanos | Antes de adaptar la auditoría a México |
 
 > [!WARNING]
 > El día que te pasa, nadie está en condiciones de improvisar un procedimiento.
