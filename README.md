@@ -16,9 +16,11 @@
 
 ---
 
-El **1 de diciembre de 2026** entra en vigencia la Ley 21.719 de Chile. Y te aplica
-aunque no vivas allá: basta con que ofrezcas un servicio a personas que están en
-Chile — aunque sea gratis — o que monitorees su comportamiento.
+La skill permite elegir el marco de **Chile** o **México** antes de empezar. Para
+Chile usa la Ley 19.628 modificada por la Ley 21.719, vigente desde el **1 de
+diciembre de 2026**. Para México distingue a los **particulares** (LFPDPPP) de
+los **sujetos obligados** del sector público (LGPDPPSO). Ambos caminos conviven:
+una auditoría mexicana no sustituye la chilena.
 
 Si le preguntas a tu agente *"¿mi app cumple con la ley de protección de datos?"*,
 te va a decir que sí. Es una pregunta de sí o no, y los modelos son complacientes.
@@ -137,11 +139,12 @@ Reinicia Claude Code y la skill queda disponible.
 Abre Claude Code en la carpeta que quieres auditar y pide:
 
 ```
-Revisa este proyecto con la skill de datos personales
+Revisa este proyecto con la skill de datos personales para México — particulares
 ```
 
 También responde a *auditar privacidad*, *revisar cumplimiento*, *21.719*,
-*minimización de datos* o *derecho de supresión*.
+*LFPDPPP*, *ARCO*, *minimización de datos* o *derecho de supresión*. Si no se
+indica el país, la skill pide definirlo antes de asignar artículos o plazos.
 
 ### Paso 3 · Leer el reporte
 
@@ -253,14 +256,22 @@ se siguen cumpliendo con el tiempo.
 
 </details>
 
-→ Los diez, con qué buscar y qué delata cada problema, en
-[`references/checklist-21719.md`](references/checklist-21719.md)
+→ Elige la ruta de auditoría antes de revisar:
+
+| Jurisdicción | Checklist | Uso |
+|---|---|---|
+| Chile | [`references/checklist-21719.md`](references/checklist-21719.md) | Ley 19.628 en el texto de la Ley 21.719. |
+| México — particulares o sector público | [`references/checklist-mexico.md`](references/checklist-mexico.md) | LFPDPPP o LGPDPPSO, según el responsable. |
+
+El mapa comparativo de autoridades y artículos está en
+[`references/equivalencias-mexico.md`](references/equivalencias-mexico.md).
 
 ---
 
-## 📄 Tres plantillas para llenar
+## 📄 Recursos para la auditoría
 
-Viven en [`references/plantillas/`](references/plantillas/) y se usan sin la skill.
+Las plantillas viven en [`references/plantillas/`](references/plantillas/) y se
+usan sin la skill; los demás recursos indican qué ruta y marco revisar.
 
 | Plantilla | Para qué | Cuándo |
 |---|---|---|

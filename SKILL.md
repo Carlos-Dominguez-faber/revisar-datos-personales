@@ -1,9 +1,9 @@
 ---
 name: revisar-datos-personales
-description: Audita un proyecto de software frente a la Ley 21.719 de proteccion de datos personales de Chile. Levanta el inventario de datos personales que trata el sistema, revisa diez puntos de cumplimiento con evidencia de archivo y linea, y entrega un reporte que separa lo verificado de lo que no se pudo comprobar. Usar cuando alguien pida revisar cumplimiento, privacidad, proteccion de datos, GDPR, RGPD, 21.719, minimizacion, consentimiento, derecho de supresion o portabilidad en un repositorio.
+description: Audita un proyecto de software frente al marco de proteccion de datos de Chile o Mexico. Levanta el inventario de datos personales que trata el sistema, revisa diez puntos con evidencia de archivo y linea, y entrega un reporte que separa lo verificado de lo que no se pudo comprobar. Usar cuando alguien pida revisar cumplimiento, privacidad, proteccion de datos, GDPR, RGPD, Ley 21.719, LFPDPPP, LGPDPPSO, ARCO, minimizacion, consentimiento, derecho de supresion o portabilidad en un repositorio.
 ---
 
-# Revisar datos personales (Ley 21.719)
+# Revisar datos personales (Chile y México)
 
 Auditoría de cumplimiento sobre un repositorio real. No es asesoría legal: es un
 inventario técnico con evidencia, para que una persona sepa qué preguntarle a su
@@ -29,6 +29,25 @@ del reporte, porque es la lista de lo que la persona tiene que ir a mirar con su
 propios ojos.
 
 ## Procedimiento
+
+### Paso 0 — Elegir el marco antes de auditar
+
+No mezcles artículos, derechos ni plazos de los dos países. Identifica y declara
+al comienzo del reporte una sola ruta para cada operación auditada:
+
+| Ruta | Cuándo usarla | Checklist |
+|---|---|---|
+| **Chile** | El tratamiento está sujeto a la Ley 19.628 en el texto de la Ley 21.719. | `references/checklist-21719.md` |
+| **México — particulares** | El responsable es una persona física o moral privada, por ejemplo una app comercial. | `references/checklist-mexico.md` |
+| **México — sector público** | El responsable es una autoridad, entidad pública, partido político, fideicomiso o fondo público. | `references/checklist-mexico.md`, marcando las reglas LGPDPPSO. |
+
+Si el repositorio opera en más de un país o mezcla una empresa privada con una
+entidad pública, prepara reportes separados. Si no puedes determinar el país o
+el carácter público/privado del responsable, no supongas: decláralo como alcance
+pendiente y pide esa definición antes de atribuir artículos o plazos.
+
+La referencia `references/equivalencias-mexico.md` es un mapa entre leyes; no
+sustituye el checklist de la ruta mexicana.
 
 ### Paso 1 — Inventario antes que juicio
 
@@ -59,10 +78,13 @@ biológico. Ojo con los que se disfrazan: un campo `notas` u `observaciones` de
 texto libre suele contener datos de salud. Revisa los datos reales si tienes
 acceso, no solo el nombre de la columna.
 
-### Paso 2 — Los diez puntos
+### Paso 2 — Los diez puntos de la ruta elegida
 
-Recorre `references/checklist-21719.md`. Cada punto trae qué buscar, los patrones
-que delatan el problema y el artículo que lo respalda.
+Recorre el checklist elegido en el paso 0. Cada punto trae qué buscar, los
+patrones que delatan el problema y el artículo que lo respalda. En México,
+verifica primero si se trata de particulares (LFPDPPP) o de sector público
+(LGPDPPSO); no atribuyas a una empresa obligaciones propias del sector público
+ni al revés.
 
 ### Paso 3 — Verificación contra datos, no contra código
 
@@ -114,20 +136,30 @@ repo. Un modelo no encuentra sus propios puntos ciegos.
 "Reemplazar la columna `acepto_todo` por una tabla `consentimientos` con
 `finalidad`, `version_texto`, `otorgado_en` y `revocado_en`" sí.
 
-## Alcance territorial
+## Alcance territorial y material
 
-Antes de empezar, verifica si la ley aplica: alcanza a quien esté establecido en
-Chile, y también a quien —desde donde sea— ofrezca bienes o servicios a personas
-que están en Chile, aunque sean gratis, o monitoree su comportamiento. Un SaaS
-gratuito con usuarios chilenos entra.
+**Chile.** Antes de empezar, verifica si la ley aplica: alcanza a quien esté
+establecido en Chile, y también a quien —desde donde sea— ofrezca bienes o
+servicios a personas que están en Chile, aunque sean gratis, o monitoree su
+comportamiento. Un SaaS gratuito con usuarios chilenos entra.
 
 Si el proyecto no toca usuarios chilenos, la auditoría sigue sirviendo: casi todo
 esto es común al RGPD europeo y a las leyes que vienen en el resto de la región.
 Dilo así en el reporte.
 
+**México.** Antes de empezar, separa a los particulares de los sujetos obligados.
+La LFPDPPP es la ruta de quien trata datos como privado; la LGPDPPSO es la de
+autoridades y entidades públicas. Para responsables extranjeros, actividades
+sectoriales o entidades federativas, marca el alcance territorial, la autoridad
+competente y las normas adicionales como `NO VERIFICABLE` hasta que se revisen.
+
 ## Archivos de apoyo
 
 - `references/checklist-21719.md` — los diez puntos en detalle.
+- `references/checklist-mexico.md` — los diez puntos para México y sus
+  diferencias entre particulares y sector público.
+- `references/equivalencias-mexico.md` — mapa de artículos, autoridades y normas
+  mexicanas complementarias.
 - `references/plantillas/registro-tratamiento.md` — inventario para llenar.
 - `references/plantillas/runbook-brecha.md` — qué hacer las primeras horas.
 - `references/plantillas/evaluacion-proveedores.md` — antes de conectar un tercero.
